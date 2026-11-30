@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { TARGET_MAX_LENGTH } from '../const/box';
 import { STATEMENT_MAX_LENGTH } from '../const/noul';
+import { MAX_THROW, MIN_SCALE_THROW, WINDOW_COUNT } from '../const/siteswap';
 
 // Jev は PNG / JPEG の静止画のみ受け付ける
 const IMAGE_DATA_URL_PATTERN = /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/;
@@ -43,3 +44,21 @@ export const boxRequestSchema = z.object({
 });
 
 export type BoxRequest = z.infer<typeof boxRequestSchema>;
+
+export const propRequestSchema = z.object({
+  frames: frameList,
+});
+
+export type PropRequest = z.infer<typeof propRequestSchema>;
+
+export const siteswapRequestSchema = z.object({
+  windows: z
+    .array(z.string().regex(IMAGE_DATA_URL_PATTERN))
+    .length(WINDOW_COUNT),
+  centers: z.array(z.number().nonnegative()).length(WINDOW_COUNT),
+  balls: z.number().int().min(1).max(MAX_THROW),
+  scale: z.number().int().min(MIN_SCALE_THROW).max(MAX_THROW),
+  reachesTop: z.boolean(),
+});
+
+export type SiteswapRequest = z.infer<typeof siteswapRequestSchema>;

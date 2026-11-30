@@ -5,7 +5,7 @@ import { fetchTrickCandidates } from '@/_pages/jevDemo/api/fetchTrickCandidates'
 
 export const metadata: Metadata = {
   title: 'Jev 動画判定デモ',
-  description: 'アップロードしたディアボロ動画が、技マスタのどの技にどれくらいそれらしいかを Jev で判定するデモ',
+  description: 'アップロードしたジャグリング動画を Jev で判定するデモ。ボールならサイトスワップを、ディアボロなら技マスタのどの技にどれくらいそれらしいかを判定する',
 };
 
 const JevDemoPage: React.FC = async () => {

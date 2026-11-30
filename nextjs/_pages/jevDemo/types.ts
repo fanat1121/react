@@ -179,3 +179,46 @@ export type JudgeResponse = {
   topTrick: TrickCandidate;
   plausibility: PlausibilityResult;
 };
+
+export type PropJudgeResponse = {
+  /** Jev が選んだ道具 */
+  prop: string;
+  /** ボールならサイトスワップの判定に進む */
+  isBall: boolean;
+  confidence: number;
+  guesses: TrickGuess[];
+};
+
+/** 動画からコードで求めた値 (Jev には数えさせない) */
+export type SiteswapMeasurements = {
+  balls: number;
+  /** 縮尺の基準になる一番高い投げ (最小5) */
+  scale: number;
+  /** 画面の上端まで上がる投げがあったか */
+  reachesTop: boolean;
+};
+
+export type SiteswapRankEntry = {
+  siteswap: string;
+  /** 対数尤度。大きいほど Jev の答えと辻褄が合う */
+  score: number;
+};
+
+export type SiteswapJudgeResponse = SiteswapMeasurements & {
+  /** 1位のサイトスワップ */
+  siteswap: string;
+  ranking: SiteswapRankEntry[];
+  /** 照合した候補の数 */
+  candidateCount: number;
+  /** 1位と2位の点差。候補が1つなら null */
+  margin: number | null;
+  /** 点差が小さく、人の確認が要る */
+  isLowMargin: boolean;
+  /** 窓ごとの Jev の答え (目盛りのラベルごとの確率) */
+  windows: { center: number; noul: Record<string, number> }[];
+};
+
+/** 画面に出す結果 (道具で分かれる) */
+export type DemoResult =
+  | { kind: 'trick'; prop: PropJudgeResponse | null; trick: JudgeResponse }
+  | { kind: 'siteswap'; prop: PropJudgeResponse; siteswap: SiteswapJudgeResponse };
